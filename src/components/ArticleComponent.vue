@@ -1,37 +1,33 @@
 <script setup>
 import { computed } from 'vue'
 
+// TODO: research about validate required prop values -> validate() only shows a warning
+// TODO: research about props function to work as proxies (ex. return validate colors)
+// TODO: check missing required prop
 const props = defineProps({
   title: {
     type: String,
     required: true,
   },
-  color: {
-    type: String,
-  },
   text: {
     type: String,
     required: true,
   },
-  footer: {
-    type: String,
-  },
-})
-
-const validColor = computed(() => {
-  return `background: ${['red', 'green', 'blue', 'yellow'].includes(props.color) ? props.color : 'green'}`
+  color: String,
+  footer: String,
 })
 
 /* const validColor = computed(() => {
+  return `background: ${['red', 'green', 'blue', 'yellow'].includes(props.color) ? props.color : 'green'}`
+}) */
+
+const validColor = computed(() => {
   const allowedColors = ['red', 'green', 'blue', 'yellow']
   const defaultColor = 'green'
   const intendedColor = props.color
   const colorRule = `background: ${allowedColors.includes(intendedColor) ? intendedColor : defaultColor}`
   return colorRule
-}) */
-
-console.log('validColor: ', validColor)
-console.log('Fin')
+})
 </script>
 
 <template>
