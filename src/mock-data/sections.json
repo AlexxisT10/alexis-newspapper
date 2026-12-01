@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Política",
+    "color": "blue",
+    "articles": [1, 2, 3]
+  },
+  {
+    "id": 2,
+    "title": "Economía",
+    "color": "green",
+    "articles": [4, 5]
+  },
+  {
+    "id": 3,
+    "title": "Sociedad",
+    "color": "yellow",
+    "articles": [6, 7, 8]
+  },
+  {
+    "id": 4,
+    "title": "Deportes",
+    "color": "red",
+    "articles": [9, 10]
+  }
+]
