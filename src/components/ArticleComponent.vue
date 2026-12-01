@@ -19,8 +19,19 @@ const props = defineProps({
 })
 
 const validColor = computed(() => {
-  return ['red', 'green', 'blue', 'yellow'].includes(props.color) ? props.color : 'green'
+  return `background: ${['red', 'green', 'blue', 'yellow'].includes(props.color) ? props.color : 'green'}`
 })
+
+/* const validColor = computed(() => {
+  const allowedColors = ['red', 'green', 'blue', 'yellow']
+  const defaultColor = 'green'
+  const intendedColor = props.color
+  const colorRule = `background: ${allowedColors.includes(intendedColor) ? intendedColor : defaultColor}`
+  return colorRule
+}) */
+
+console.log('validColor: ', validColor)
+console.log('Fin')
 </script>
 
 <template>
