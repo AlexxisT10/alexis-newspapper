@@ -1,25 +1,22 @@
 <script setup>
 import { computed } from 'vue'
 import { allowedColors, defaultColor } from '@/constants'
+import Article from '@/models/Article'
 
 const props = defineProps({
-  title: {
-    type: String,
+  article: {
+    type: Article,
     required: true,
   },
-  text: {
-    type: String,
-    required: true,
-  },
-  color: String,
-  footer: String,
 })
 
 const validColor = computed(() => {
-  const intendedColor = props.color
+  const intendedColor = props.article.color
   const colorRule = `background: ${allowedColors.includes(intendedColor) ? intendedColor : defaultColor}`
   return colorRule
 })
+
+console.log('props.article:', props.article, typeof props.article, props.article instanceof Article)
 </script>
 
 <template>
@@ -27,17 +24,17 @@ const validColor = computed(() => {
   <article class="article-container" :style="validColor">
     <!-- article header -->
     <header>
-      <h1 class="title">{{ props.title }}</h1>
+      <h1 class="title">{{ props.article.title }}</h1>
     </header>
     <!-- article content -->
     <main class="content">
       <div class="image">
         <img src="https://placehold.co/600x400" alt="Open Australia" />
       </div>
-      <div class="text">{{ props.text }}</div>
+      <div class="text">{{ props.article.text }}</div>
     </main>
     <!-- article footer -->
-    <footer>{{ props.footer }}</footer>
+    <footer>{{ props.article.footer }}</footer>
   </article>
 </template>
 
