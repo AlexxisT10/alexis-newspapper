@@ -1,14 +1,4 @@
-<script setup>
-import {
-  useRoute,
-  // useRouter
-} from 'vue-router'
-
-const route = useRoute()
-// const router = useRouter()
-
-console.log(route)
-</script>
+<script setup></script>
 
 <template>
   <header>
@@ -22,11 +12,13 @@ console.log(route)
       <li><RouterLink to="/create-article">Crear artículo</RouterLink></li>
     </ul>
   </nav>
-  <main>
-    <RouterView style="border: 1px solid black" />
+  <main style="border: 1px solid black">
+    <RouterView />
   </main>
   <footer>
-    <RouterLink to="/" v-if="$route.name !== 'home'">Go to Home</RouterLink>
+    <div v-if="$route.name !== 'home'">
+      <RouterLink to="/">Go to Home</RouterLink>
+    </div>
   </footer>
 </template>
 

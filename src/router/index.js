@@ -4,6 +4,8 @@ import HomeView from '@/views/HomeView.vue'
 import LoginView from '@/views/LoginView.vue'
 import ListArticles from '@/views/ListArticles.vue'
 import CreateArticle from '@/views/CreateArticle.vue'
+import UserDashboard from '@/views/UserDashboard.vue'
+import AdminDashboard from '@/views/AdminDashboard.vue'
 
 const routes = [
   {
@@ -25,6 +27,16 @@ const routes = [
     path: '/create-article',
     name: 'create-article',
     component: CreateArticle,
+  },
+  {
+    path: '/admin',
+    name: 'admin-dashboard',
+    component: AdminDashboard,
+  },
+  {
+    path: '/user',
+    name: 'user-dashboard',
+    component: UserDashboard,
   },
 ]
 

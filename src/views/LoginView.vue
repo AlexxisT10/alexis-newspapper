@@ -1,15 +1,20 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { userAccess, adminAccess } from '@/constants.js'
+
+const router = useRouter()
 
 const user = ref('')
 const password = ref('')
 
 const login = () => {
   if (user.value === userAccess.user && password.value === userAccess.password) {
-    console.log('User Access')
+    router.push({ name: 'user-dashboard' })
   } else if (user.value === adminAccess.user && password.value === adminAccess.password) {
-    console.log('Admin Access')
+    router.push({ name: 'admin-dashboard' })
+  } else {
+    alert('Incorrect user and/or password')
   }
 }
 </script>
