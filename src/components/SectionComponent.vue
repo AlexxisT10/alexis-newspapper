@@ -19,7 +19,7 @@ const sectionArticles = computed(() => {
 <template>
   <!-- section container -->
   <div class="section__container" :style="{ background: props.sectionColor }">
-    <!-- section title -->props.article.color
+    <!-- section title -->
     <div class="section__title">{{ props.sectionTitle }}</div>
     <!-- section articles -->
     <div class="articles__container">
