@@ -11,15 +11,16 @@ const props = defineProps({
 })
 
 const sectionArticles = computed(() => {
-  const jsonArticles = articles.filter((article) => props.sectionArticlesIds.includes(article.id))
-  return jsonArticles.map((e) => new Article(e.id, e.title, e.color, e.text, e.footer))
+  return articles
+    .filter((article) => props.sectionArticlesIds.includes(article.id))
+    .map((e) => new Article(e.id, e.title, e.color, e.text, e.footer))
 })
 </script>
 
 <template>
   <!-- section container -->
   <div class="section__container" :style="{ background: props.sectionColor }">
-    <!-- section title -->
+    <!-- section title -->props.article.color
     <div class="section__title">{{ props.sectionTitle }}</div>
     <!-- section articles -->
     <div class="articles__container">
