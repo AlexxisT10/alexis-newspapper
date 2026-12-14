@@ -1,20 +1,33 @@
 <script setup>
-// import articles from './mock-data/articles.json'
-import sections from './mock-data/sections.json'
+import {
+  useRoute,
+  // useRouter
+} from 'vue-router'
 
-// import ArticleComponent from './components/ArticleComponent.vue'
-import SectionComponent from './components/SectionComponent.vue'
+const route = useRoute()
+// const router = useRouter()
+
+console.log(route)
 </script>
 
 <template>
-  <h1>Digital Articles</h1>
-  <SectionComponent
-    v-for="section in sections"
-    :key="section.id"
-    :section-title="section.sectionTitle"
-    :section-color="section.sectionColor"
-    :section-articles-ids="section.sectionArticles"
-  />
+  <header>
+    <h1>Mi aplicación</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><RouterLink to="/">Home</RouterLink></li>
+      <li><RouterLink to="/login">Login</RouterLink></li>
+      <li><RouterLink to="/articles">List Articles</RouterLink></li>
+      <li><RouterLink to="/create-article">Crear artículo</RouterLink></li>
+    </ul>
+  </nav>
+  <main>
+    <RouterView style="border: 1px solid black" />
+  </main>
+  <footer>
+    <RouterLink to="/" v-if="$route.name !== 'home'">Go to Home</RouterLink>
+  </footer>
 </template>
 
 <style scoped>
@@ -22,5 +35,9 @@ import SectionComponent from './components/SectionComponent.vue'
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+footer {
+  padding-top: 50px;
 }
 </style>
