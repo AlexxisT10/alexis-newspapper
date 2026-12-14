@@ -20,8 +20,8 @@ const sectionArticles = computed(() => {
 <template>
   <!-- section container -->
   <div class="section__container" :style="{ background: props.sectionColor }">
-    <!-- section title -->props.article.color
-    <div class="section__title">{{ props.sectionTitle }}</div>
+    <!-- section title -->
+    <h2 class="section__title">{{ props.sectionTitle.toUpperCase() }}</h2>
     <!-- section articles -->
     <div class="articles__container">
       <ArticleComponent v-for="article in sectionArticles" :key="article.id" :article="article" />
@@ -34,5 +34,13 @@ const sectionArticles = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
+  padding: 20px;
+}
+
+.section__title {
+  padding: 20px;
+  text-align: center;
+  background-color: aliceblue;
+  border: 1px solid black;
 }
 </style>
