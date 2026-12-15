@@ -1,18 +1,30 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 import { userAccess, adminAccess } from '@/constants.js'
 
 const router = useRouter()
 
+const authStore = useAuthStore()
+
 const user = ref('')
 const password = ref('')
 
+console.log('authStore.currentUser: ', authStore.currentUser)
+
+console.log('authStore: ', authStore)
+
 const login = () => {
-  if (user.value === userAccess.user && password.value === userAccess.password) {
-    router.push({ name: 'user-dashboard' })
-  } else if (user.value === adminAccess.user && password.value === adminAccess.password) {
-    router.push({ name: 'admin-dashboard' })
+  if (
+    (user.value === userAccess.user && password.value === userAccess.password) ||
+    (user.value === adminAccess.user && password.value === adminAccess.password)
+  ) {
+    authStore.currentUser = {
+      username: user.value,
+      role: user.value === 'admin' ? 'admin' : 'user',
+    }
+    router.push({ name: 'news' })
   } else {
     alert('Incorrect user and/or password')
   }
@@ -35,4 +47,6 @@ const login = () => {
 
     <button type="submit">Acceso</button>
   </form>
+
+  <div>Usuario actual: {{ authStore.currentUser }}</div>
 </template>
