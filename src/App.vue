@@ -12,7 +12,7 @@
       <li><RouterLink to="/create-article">Crear artículo</RouterLink></li>
     </ul>
   </nav> -->
-  <main style="border: 4px solid green">
+  <main style="border: 4px solid black">
     <div style="padding: 40px">
       <RouterView />
     </div>

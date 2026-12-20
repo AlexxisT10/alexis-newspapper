@@ -1,6 +1,6 @@
-const allowedColors = ['red', 'green', 'blue', 'yellow']
+const allowedColors = ['#EFF6FF', '#F0FDF4', '#FFFBEB', '#FFF1F2']
 
-const defaultColor = 'green'
+const defaultColor = '#F8FAFC'
 
 const userAccess = {
   user: 'user',
