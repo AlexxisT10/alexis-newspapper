@@ -6,19 +6,19 @@ import Article from '@/models/Article'
 import { allowedColors, defaultColor} from '@/constants';
 
 const props = defineProps({
-  sectionTitle: String,
-  sectionColor: String,
-  sectionArticlesIds: Array,
+  title: String,
+  color: String,
+  articlesIds: Array,
 })
 
 const sectionArticles = computed(() => {
   return articles
-    .filter((article) => props.sectionArticlesIds.includes(article.id))
+    .filter((article) => props.articlesIds.includes(article.id))
     .map((e) => new Article(e.id, e.title, e.text, e.footer))
 })
 
 const sectionBackground = computed(() => {
-  return allowedColors.includes(props.sectionColor) ? props.sectionColor : defaultColor
+  return allowedColors.includes(props.color) ? props.color : defaultColor
 })
 </script>
 
@@ -26,7 +26,7 @@ const sectionBackground = computed(() => {
   <!-- section container -->
   <div class="section__container" :style="{ background: sectionBackground }">
     <!-- section title -->
-    <h2 class="section__title">{{ props.sectionTitle.toUpperCase() }}</h2>
+    <h2 class="section__title">{{ props.title.toUpperCase() }}</h2>
     <!-- section articles -->
     <div class="articles__container">
       <ArticleComponent v-for="article in sectionArticles" :key="article.id" :article="article" />

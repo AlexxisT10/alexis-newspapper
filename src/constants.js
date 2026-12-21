@@ -1,6 +1,14 @@
-const allowedColors = ['#EFF6FF', '#F0FDF4', '#FFFBEB', '#FFF1F2']
+const COLORS = {
+BLUE: '#EFF6FF',
+GREEN: '#F0FDF4',
+YELLOW: '#FFFBEB',
+PINK: '#FFF1F2',
+GREY: '#F8FAFC',
+}
 
-const defaultColor = '#F8FAFC'
+const allowedColors = Object.keys(COLORS)
+
+const defaultColor = COLORS.GREY
 
 const userAccess = {
   user: 'user',

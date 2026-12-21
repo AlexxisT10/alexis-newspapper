@@ -30,9 +30,6 @@ const props = defineProps({
 </template>
 
 <style scoped>
-/* * {
-  border: 1px solid red;
-} */
 
 .article-container {
   max-width: 300px;

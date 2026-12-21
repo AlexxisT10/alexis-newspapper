@@ -1,28 +1,39 @@
 <script setup>
 import { useAuthStore } from '@/stores/auth'
-import sections from '@/mock-data/sections.json'
+import sectionsData from '@/mock-data/sections.json'
 import SectionComponent from '@/components/SectionComponent.vue'
-import { RouterLink } from 'vue-router'
+import Section from '@/models/Section'
+import { allowedColors, defaultColor, COLORS } from '@/constants'
 
 const authStore = useAuthStore()
+
+const resolveColor = (colorName) => {
+  const color = colorName?.toUpperCase()
+  return allowedColors.includes(color) ? COLORS[color] : defaultColor
+}
+
+const sections = sectionsData.map(
+  (s) => new Section(s.id, s.ttle, resolveColor(s.color), s.articlesIds)
+)
+
 </script>
 
 <template>
   <h1>Digital Articles</h1>
   <nav>
     <div v-if="authStore.currentUser.role === 'admin'">
-      <RouterLink>Nueva sección</RouterLink>
+      <RouterLink :to="{ name: 'create-section'}">Nueva sección</RouterLink>
       <br />
       <br />
-      <RouterLink>Nuevo artículo</RouterLink>
+      <RouterLink :to="{ name: 'create-article'}">Nuevo artículo</RouterLink>
     </div>
   </nav>
   <SectionComponent
     v-for="section in sections"
     :key="section.id"
-    :section-title="section.sectionTitle"
-    :section-color="section.sectionColor"
-    :section-articles-ids="section.sectionArticles"
+    :title="section.title"
+    :color="section.Color"
+    :articles-ids="section.articlesIds"
   />
 
   <footer>Usuario actual: {{ authStore.currentUser }}</footer>

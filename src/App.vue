@@ -4,14 +4,6 @@
   <header>
     <h1>Periódico digital</h1>
   </header>
-  <!-- <nav>
-    <ul>
-      <li><RouterLink to="/">Home</RouterLink></li>
-      <li><RouterLink to="/login">Login</RouterLink></li>
-      <li><RouterLink to="/articles">List Articles</RouterLink></li>
-      <li><RouterLink to="/create-article">Crear artículo</RouterLink></li>
-    </ul>
-  </nav> -->
   <main style="border: 4px solid black">
     <div style="padding: 40px">
       <RouterView />
